@@ -1,0 +1,29 @@
+{
+  "name": "fullstack-typescript-app",
+  "version": "1.0.0",
+  "description": "Full-stack TypeScript application with Node.js + Express backend and React + Vite frontend",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\""
+  },
+  "keywords": [
+    "typescript",
+    "express",
+    "react",
+    "vite",
+    "fullstack"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "prettier": "^3.1.0"
+  }
+}
+

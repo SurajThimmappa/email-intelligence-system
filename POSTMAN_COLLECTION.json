@@ -1,0 +1,557 @@
+{
+  "info": {
+    "name": "Email Manager API - Complete Test Suite",
+    "description": "Full testing suite for Email Manager with AI, RAG, Notifications, and Search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Email Service",
+      "item": [
+        {
+          "name": "Email Service Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Fetch Last 30 Days (All Accounts)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/last30days",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "last30days"]
+            }
+          }
+        },
+        {
+          "name": "Get All Emails (Limited)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/all?limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "all"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Search (Elasticsearch)",
+      "item": [
+        {
+          "name": "Search Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "status"]
+            }
+          }
+        },
+        {
+          "name": "Search All Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"meeting\",\n  \"limit\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            }
+          }
+        },
+        {
+          "name": "Search by Category (Interested)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"Interested\",\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            }
+          }
+        },
+        {
+          "name": "Search by Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"account1\",\n  \"limit\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            }
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "statistics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. AI Classification",
+      "item": [
+        {
+          "name": "Classification Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Classify - Interested",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Re: Your Email Management Solution\",\n  \"body\": \"Hi, thanks for reaching out! I'm very interested in learning more about your product. Could we schedule a demo call next week? I think this could really help our sales team.\\n\\nBest regards,\\nSarah\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "text"]
+            }
+          }
+        },
+        {
+          "name": "Classify - Meeting Booked",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Re: Meeting Confirmation\",\n  \"body\": \"Perfect! I've added our call to my calendar for Thursday at 2 PM. Looking forward to it!\\n\\nThanks,\\nJohn\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "text"]
+            }
+          }
+        },
+        {
+          "name": "Classify - Spam",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"🎉 CONGRATULATIONS! You've WON $1,000,000\",\n  \"body\": \"CLICK HERE NOW to claim your prize! Limited time offer!!! Act fast before it's too late!!!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "text"]
+            }
+          }
+        },
+        {
+          "name": "Classify - Out of Office",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Out of Office AutoReply\",\n  \"body\": \"Thank you for your email. I am currently out of the office and will return on Monday, January 22nd. I will respond to your message upon my return.\\n\\nFor urgent matters, please contact support@company.com.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "text"]
+            }
+          }
+        },
+        {
+          "name": "Classify - Not Interested",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Re: Product Demo\",\n  \"body\": \"Thank you for reaching out, but we're not interested at this time. We have already chosen a different solution.\\n\\nBest,\\nMike\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classify/text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classify", "text"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Notifications",
+      "item": [
+        {
+          "name": "Notification Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "status"]
+            }
+          }
+        },
+        {
+          "name": "Test Slack Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"slack\",\n  \"message\": \"Test notification from Postman 🚀\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/test",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "test"]
+            }
+          }
+        },
+        {
+          "name": "Test Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"webhook\",\n  \"message\": \"Test webhook from Postman 🎯\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/test",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "test"]
+            }
+          }
+        },
+        {
+          "name": "Test Both (Slack + Webhook)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"both\",\n  \"message\": \"Testing both channels! 🎊\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/test",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "test"]
+            }
+          }
+        },
+        {
+          "name": "Get Notification Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. RAG Reply Suggestions",
+      "item": [
+        {
+          "name": "RAG Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "status"]
+            }
+          }
+        },
+        {
+          "name": "Suggest Reply - Interested Prospect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Interested in your email management platform\",\n  \"body\": \"Hi,\\n\\nI'm the Sales Manager at TechCorp. My team is struggling to manage multiple email accounts and we keep missing interested leads in our crowded inboxes.\\n\\nDo you have features that can help with this? What's the pricing like?\\n\\nThanks,\\nSarah Johnson\",\n  \"from\": \"sarah@techcorp.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/suggest-reply",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "suggest-reply"]
+            }
+          }
+        },
+        {
+          "name": "Suggest Reply - Demo Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Demo Request\",\n  \"body\": \"I would like to see a demo of your product. When are you available next week?\",\n  \"from\": \"john@startup.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/suggest-reply",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "suggest-reply"]
+            }
+          }
+        },
+        {
+          "name": "Suggest Reply - Pricing Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Pricing Information\",\n  \"body\": \"Can you send me your pricing details? We are a team of 10 people.\",\n  \"from\": \"mary@company.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/suggest-reply",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "suggest-reply"]
+            }
+          }
+        },
+        {
+          "name": "Suggest Reply - Security Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Security Question\",\n  \"body\": \"How do you handle data security? Is our email data stored on your servers?\",\n  \"from\": \"security@enterprise.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/suggest-reply",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "suggest-reply"]
+            }
+          }
+        },
+        {
+          "name": "Search Knowledge Base",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What AI features do you have?\",\n  \"limit\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "search"]
+            }
+          }
+        },
+        {
+          "name": "Load Knowledge Base",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rag/load-knowledge",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rag", "load-knowledge"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
